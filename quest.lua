@@ -861,6 +861,9 @@ function pfQuest:AddWorldMapIntegration()
 
   -- Quest Display Selection
   pfQuest.mapButton = CreateFrame("Frame", "pfQuestMapDropdown", WorldMapButton, "UIDropDownMenuTemplate")
+  -- A skinned backdrop sits one level below the dropdown; keep it above the
+  -- map tiles, which share the canvas level and would otherwise cover it.
+  pfQuest.mapButton:SetFrameLevel(WorldMapDetailFrame:GetFrameLevel() + 2)
   pfQuest.mapButton:ClearAllPoints()
   pfQuest.mapButton:SetPoint("TOPRIGHT", 0, -10)
   pfQuest.mapButton:SetScript("OnShow", function()
