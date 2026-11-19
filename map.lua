@@ -367,9 +367,10 @@ function pfMap:ShowTooltip(meta, tooltip)
   if meta["quest"] then
     -- scan all quest entries for matches
     for qid = 1, GetNumQuestLogEntries() do
-      local qtitle, _, _, _, _, complete = compat.GetQuestLogTitle(qid)
+      local qtitle, _, _, header, _, complete = compat.GetQuestLogTitle(qid)
 
-      if meta["quest"] == qtitle then
+      -- a zone header can carry the quest's title (the quest "Teldrassil")
+      if meta["quest"] == qtitle and not header then
         -- handle active quests
         local objectives = GetNumQuestLeaderBoards(qid)
         catch = true
