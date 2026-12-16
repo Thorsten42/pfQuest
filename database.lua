@@ -1335,7 +1335,10 @@ function pfDatabase:SearchObjectID(id, meta, maps, prio)
   meta["spawn"] = pfDB.objects.loc[id]
   meta["spawnid"] = id
   meta["title"] = meta["quest"] or meta["item"] or meta["spawn"]
-  meta["level"] = skill and string.format("%s [%s]", skill, caption) or meta["level"]
+  -- an object has no level: keep a tracking caption, but not the level of
+  -- the unit that this reused meta table described before
+  meta["level"] = skill and string.format("%s [%s]", skill, caption)
+    or (meta.tracking and meta["level"]) or pfQuest_Loc["N/A"]
   meta["spawntype"] = pfQuest_Loc["Object"]
   -- description only depends on invariant fields; compute once
   meta["description"] = pfDatabase:BuildQuestDescription(meta)
