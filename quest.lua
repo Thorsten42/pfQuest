@@ -640,7 +640,10 @@ function pfQuest:AddQuestLogIntegration()
   pfQuest.buttonOnline:ClearAllPoints()
   pfQuest.buttonOnline:SetPoint("RIGHT", QuestLogQuestCount, "LEFT", -30, 0)
   pfQuest.buttonOnline:SetScript("OnClick", function()
-    if pfUI and pfUI.chat then
+    if pfUI and pfUI.api and pfUI.api.CopyText and CopyToClipboard then
+      -- newer pfUI versions copy links straight to the clipboard
+      pfUI.api.CopyText(pfQuest:GetDatabaseURL() .. (this:GetID() or 0))
+    elseif pfUI and pfUI.chat and pfUI.chat.urlcopy then
       pfUI.chat.urlcopy.text:SetText(pfQuest:GetDatabaseURL() .. (this:GetID() or 0))
       pfUI.chat.urlcopy:Show()
     else
