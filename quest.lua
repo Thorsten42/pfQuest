@@ -631,9 +631,10 @@ function pfQuest:AddQuestLogIntegration()
   dockTitle:SetJustifyV("BOTTOM")
 
   pfQuest.buttonOnline = pfQuest.buttonOnline or CreateFrame("Button", "pfQuestOnline", dockFrame)
-  pfQuest.buttonOnline:SetParent(UIParent)
-  pfQuest.buttonOnline:SetFrameStrata("DIALOG")
-  pfQuest.buttonOnline:SetFrameLevel(100)
+  -- Part of the quest log window, so windows in front of it cover the buttons.
+  pfQuest.buttonOnline:SetParent(QuestLogFrame)
+  pfQuest.buttonOnline:SetFrameStrata(QuestLogFrame:GetFrameStrata())
+  pfQuest.buttonOnline:SetFrameLevel(QuestLogFrame:GetFrameLevel() + 10)
   pfQuest.buttonOnline:SetWidth(18)
   pfQuest.buttonOnline:SetHeight(15)
   pfQuest.buttonOnline:ClearAllPoints()
@@ -658,9 +659,9 @@ function pfQuest:AddQuestLogIntegration()
   pfQuest.buttonOnline.txt:SetText("|cff000000[|cffaa2222?|cff000000]")
 
   pfQuest.buttonLanguage = pfQuest.buttonLanguage or CreateFrame("Button", "pfQuestLanguage", dockFrame)
-  pfQuest.buttonLanguage:SetParent(UIParent)
-  pfQuest.buttonLanguage:SetFrameStrata("DIALOG")
-  pfQuest.buttonLanguage:SetFrameLevel(100)
+  pfQuest.buttonLanguage:SetParent(QuestLogFrame)
+  pfQuest.buttonLanguage:SetFrameStrata(QuestLogFrame:GetFrameStrata())
+  pfQuest.buttonLanguage:SetFrameLevel(QuestLogFrame:GetFrameLevel() + 10)
   pfQuest.buttonLanguage:SetWidth(75)
   pfQuest.buttonLanguage:SetHeight(15)
   pfQuest.buttonLanguage:ClearAllPoints()
@@ -722,9 +723,8 @@ function pfQuest:AddQuestLogIntegration()
   end)
 
   pfQuest.buttonLanguage:SetScript("OnUpdate", function()
-    -- The controls live on UIParent so they can sit in pfUI's header. Never
-    -- leave them behind if another addon closes the Quest Log without hiding
-    -- its frame through the normal path.
+    -- Never leave the controls shown if another addon closes the Quest Log
+    -- without hiding its frame through the normal path.
     if not QuestLogFrame:IsShown() then
       pfQuest.buttonOnline:Hide()
       pfQuest.buttonLanguage:Hide()
